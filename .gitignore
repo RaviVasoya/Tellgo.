@@ -20,6 +20,8 @@ expo-env.d.ts
 
 # Metro
 .metro-health-check*
+expo-*.log
+android-run-check.log
 
 # debug
 npm-debug.*
