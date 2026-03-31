@@ -1,19 +1,24 @@
+import { useLocalSearchParams } from 'expo-router';
 import Feather from '@expo/vector-icons/Feather';
 import { StyleSheet, Text, View } from 'react-native';
+import { formatCredit, formatKwd, getCheckoutSnapshot } from '../components/tellgo/order-data';
 import { AppShell } from '../components/tellgo/app-shell';
 import { AppCard, TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
 export default function CheckoutScreen() {
+    const params = useLocalSearchParams();
+    const order = getCheckoutSnapshot(params);
+    const backHref = typeof params.orderId === 'string' ? '/orders' : '/plan-market';
     return (<AppShell>
-      <TellgoHeader backHref="/plan-market" title="Check Out"/>
+      <TellgoHeader backHref={backHref} title="Check Out"/>
 
       <View style={styles.productRow}>
         <View>
-          <Text style={styles.productTitle}>UAE Mobile</Text>
-          <Text style={styles.productMeta}>Data 1GB / Validity 7 Days</Text>
-          <Text style={styles.productMeta}>KD 2.500</Text>
+          <Text style={styles.productTitle}>{order.product}</Text>
+          <Text style={styles.productMeta}>{order.meta}</Text>
+          <Text style={styles.productMeta}>{formatKwd(order.subtotal)}</Text>
         </View>
-        <Text style={styles.productPrice}>KD 2.500</Text>
+        <Text style={styles.productPrice}>{formatKwd(order.subtotal)}</Text>
       </View>
 
       <View style={styles.quantityRow}>
@@ -31,7 +36,7 @@ export default function CheckoutScreen() {
 
       <View style={styles.totalRow}>
         <Text style={styles.totalLabel}>TOTAL PRICE</Text>
-        <Text style={styles.totalValue}>KWD 123.000</Text>
+        <Text style={styles.totalValue}>{formatKwd(order.subtotal)}</Text>
       </View>
 
       <AppCard style={styles.dropdownCard}>
@@ -46,7 +51,7 @@ export default function CheckoutScreen() {
         <Feather color={TellgoColors.text} name="circle" size={20}/>
         <View>
           <Text style={styles.methodTitle}>Points (41)</Text>
-          <Text style={styles.methodMeta}>Equivalent to 1.02 KWD</Text>
+          <Text style={styles.methodMeta}>Equivalent to {formatKwd(order.pointsCredit)}</Text>
         </View>
       </AppCard>
 
@@ -54,16 +59,16 @@ export default function CheckoutScreen() {
         <Feather color="#FFFFFF" name="briefcase" size={20}/>
         <View>
           <Text style={styles.methodTitleActive}>Wallet</Text>
-          <Text style={styles.methodMetaActive}>20.00 KWD</Text>
+          <Text style={styles.methodMetaActive}>{formatCredit(order.walletCredit)}</Text>
         </View>
       </AppCard>
 
       <View style={styles.payableRow}>
-        <Text style={styles.payableLabel}>Payble Amount:</Text>
-        <Text style={styles.payableValue}>KWD 90.000</Text>
+        <Text style={styles.payableLabel}>Payable Amount:</Text>
+        <Text style={styles.payableValue}>{formatKwd(order.total)}</Text>
       </View>
 
-      <TellgoButton href="/cart" label="Go To Payment"/>
+      <TellgoButton href={{ pathname: '/cart', params }} label="Go To Payment"/>
     </AppShell>);
 }
 const styles = StyleSheet.create({

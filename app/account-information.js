@@ -1,9 +1,29 @@
-import { Link } from 'expo-router';
-import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Alert, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { AppShell } from '../components/tellgo/app-shell';
 import { LabeledField, ProfileAvatar, TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../constants/tellgo-theme';
+
 export default function AccountInformationScreen() {
+    const [firstName, setFirstName] = useState('Abdullah');
+    const [lastName, setLastName] = useState('Hamdan');
+    const [email, setEmail] = useState('abdullah.jamal.h96@gmail.com');
+    const [mobile, setMobile] = useState('98873177');
+    const [password, setPassword] = useState('***************');
+    const [promotionalEmails, setPromotionalEmails] = useState(true);
+
+    const handleSave = () => {
+        Alert.alert('Profile updated', 'Your account details were saved locally for this demo.');
+    };
+
+    const handleDelete = () => {
+        Alert.alert('Delete account', 'This demo signs you out instead of deleting the account permanently.', [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Continue', style: 'destructive', onPress: () => router.replace('/login') },
+        ]);
+    };
+
     return (<AppShell>
       <TellgoHeader backHref="/(tabs)/account" showProfile/>
 
@@ -16,18 +36,18 @@ export default function AccountInformationScreen() {
         <Text style={styles.addPhoto}>Add your Photo</Text>
       </View>
 
-      <LabeledField placeholder="Abdullah"/>
-      <LabeledField placeholder="Hamdan"/>
-      <LabeledField placeholder="abdullah.jamal.h96@gmail.com"/>
-      <LabeledField placeholder="98873177"/>
-      <LabeledField placeholder="***************" secureTextEntry/>
+      <LabeledField label="First Name" onChangeText={setFirstName} value={firstName}/>
+      <LabeledField label="Last Name" onChangeText={setLastName} value={lastName}/>
+      <LabeledField autoCapitalize="none" keyboardType="email-address" label="Email" onChangeText={setEmail} value={email}/>
+      <LabeledField keyboardType="phone-pad" label="Mobile Number" onChangeText={setMobile} value={mobile}/>
+      <LabeledField label="Current Password" onChangeText={setPassword} secureTextEntry value={password}/>
 
       <View style={styles.switchRow}>
-        <Switch thumbColor="#FFF" trackColor={{ false: '#CFC7DB', true: TellgoColors.success }} value/>
+        <Switch onValueChange={setPromotionalEmails} thumbColor="#FFF" trackColor={{ false: '#CFC7DB', true: TellgoColors.success }} value={promotionalEmails}/>
         <Text style={styles.switchLabel}>I&apos;d like to receive promotional emails.</Text>
       </View>
 
-      <TellgoButton label="Save Changes"/>
+      <TellgoButton label="Save Changes" onPress={handleSave}/>
 
       <View style={styles.separator}/>
 
@@ -37,13 +57,12 @@ export default function AccountInformationScreen() {
         after completion.
       </Text>
 
-      <Link href="/login" asChild>
-        <Pressable style={styles.deleteButton}>
-          <Text style={styles.deleteButtonText}>DELETE ACCOUNT</Text>
-        </Pressable>
-      </Link>
+      <Pressable onPress={handleDelete} style={styles.deleteButton}>
+        <Text style={styles.deleteButtonText}>DELETE ACCOUNT</Text>
+      </Pressable>
     </AppShell>);
 }
+
 const styles = StyleSheet.create({
     title: {
         color: TellgoColors.text,

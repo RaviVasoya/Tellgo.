@@ -9,12 +9,12 @@ export default function NotificationScreen() {
       <TellgoHeader backHref="/(tabs)/home" title="Notification"/>
 
       <View style={styles.list}>
-        {notifications.map((item, index) => (<View key={item.title} style={styles.item}>
+        {notifications.map((item) => (<View key={item.title} style={styles.item}>
             <Text style={styles.itemTitle}>{item.title}</Text>
             <View style={styles.banner}>
               <Text style={styles.bannerTitle}>{item.subtitle}</Text>
             </View>
-            <TellgoButton href={index === 0 ? '/black-friday' : '/checkout'} label={item.buttonLabel} style={item.darkButton ? styles.darkButton : undefined}/>
+            <TellgoButton href={item.route} label={item.buttonLabel} style={item.darkButton ? styles.darkButton : undefined}/>
           </View>))}
 
         <View style={styles.textOnlyBlock}>

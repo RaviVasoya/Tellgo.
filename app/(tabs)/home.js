@@ -4,6 +4,7 @@ import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { CountryFlag } from '../../components/tellgo/country-flag';
 import { countries } from '../../components/tellgo/mock-data';
 import { ProfileAvatar } from '../../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../../constants/tellgo-theme';
@@ -56,7 +57,7 @@ export default function HomeTabScreen() {
                   <View style={styles.priceTag}>
                     <Text style={styles.priceText}>{country.price}</Text>
                   </View>
-                  <Text style={styles.flag}>{country.flag}</Text>
+                  <CountryFlag country={country.name} size={42} style={styles.flagBadge}/>
                   <Text style={styles.countryName}>{country.name}</Text>
                 </Pressable>
               </Link>))}
@@ -268,8 +269,7 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: '700',
     },
-    flag: {
-        fontSize: 44,
+    flagBadge: {
         marginTop: 8,
         marginBottom: 6,
     },

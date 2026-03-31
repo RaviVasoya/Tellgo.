@@ -1,20 +1,22 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { getOrderTotal, getReorderParams, formatKwd, primaryOrder } from '../components/tellgo/order-data';
 import { AppShell } from '../components/tellgo/app-shell';
 import { AppCard, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
+
 const orders = [
-    { status: 'Complete', statusColor: TellgoColors.success },
-    { status: 'Refund', statusColor: TellgoColors.danger },
+    { ...primaryOrder, status: 'Complete', statusColor: TellgoColors.success },
+    { ...primaryOrder, id: '2048348343945', status: 'Refund', statusColor: TellgoColors.danger },
 ];
 export default function OrdersScreen() {
     return (<AppShell>
       <TellgoHeader backHref="/(tabs)/account" title="My Orders"/>
 
       <View style={styles.list}>
-        {orders.map((order) => (<AppCard key={order.status} style={styles.card}>
+        {orders.map((order) => (<AppCard key={order.id} style={styles.card}>
             <View style={styles.topRow}>
-              <Text style={styles.date}>Delivered Mar 01 - 11:40pm</Text>
+              <Text style={styles.date}>Delivered Mar 01 - 11:40 PM</Text>
               <View style={styles.statusRow}>
                 <View style={[styles.statusDot, { backgroundColor: order.statusColor }]}/>
                 <Text style={styles.statusText}>{order.status}</Text>
@@ -24,15 +26,15 @@ export default function OrdersScreen() {
             <View style={styles.productRow}>
               <View style={styles.thumbnail}/>
               <View style={styles.productText}>
-                <Text style={styles.productTitle}>Europe eSIM</Text>
-                <Text style={styles.productSubtext}>Order ID: 2048348343944</Text>
+                <Text style={styles.productTitle}>{order.title}</Text>
+                <Text style={styles.productSubtext}>Order ID: {order.id}</Text>
               </View>
-              <Pressable style={styles.outlineButton}>
+              <Pressable onPress={() => router.push({ pathname: '/checkout', params: getReorderParams(order) })} style={styles.outlineButton}>
                 <Text style={styles.outlineButtonText}>Order again</Text>
               </Pressable>
             </View>
 
-            <Text style={styles.price}>Total Price: KWD 8.600</Text>
+            <Text style={styles.price}>Total Price: {formatKwd(getOrderTotal(order))}</Text>
 
             <Link href="/order-details" asChild>
               <Pressable>

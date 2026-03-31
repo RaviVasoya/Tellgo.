@@ -6,23 +6,23 @@ export default function BlackFridayScreen() {
     return (<AppShell>
       <TellgoHeader backHref="/notification" title="Black Friday"/>
 
-      <Text style={styles.heading}>Your near to our branch! go and get 20% off now!!</Text>
+      <Text style={styles.heading}>You&apos;re near our branch. Visit now and get 20% off.</Text>
 
       <View style={styles.banner}>
         <Text style={styles.bannerTitle}>LONDON</Text>
         <Text style={styles.bannerSubtitle}>Prepaid eSIM</Text>
       </View>
 
-      <Text style={styles.sectionTitle}>Black friday offer!</Text>
+      <Text style={styles.sectionTitle}>Black Friday offer</Text>
       <Text style={styles.body}>
-        20% Discount on all accessories, use code bellow and get the discount
+        Get 20% off selected accessories. Use the code below to unlock the discount.
       </Text>
 
       <View style={styles.codeBox}>
         <Text style={styles.codeText}>Rom20</Text>
       </View>
 
-      <Text style={styles.expire}>Expired in 20 Apr 2024</Text>
+      <Text style={styles.expire}>Expires on Apr 20, 2024</Text>
 
       <View style={styles.buttonWrap}>
         <TellgoButton href="/checkout" label="Buy Now"/>

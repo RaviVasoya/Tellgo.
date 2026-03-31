@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Link, router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { AppShell } from '../components/tellgo/app-shell';
 import { TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../constants/tellgo-theme';
@@ -11,6 +11,11 @@ export default function EsimDetailsScreen() {
             return;
         }
         router.replace('/(tabs)/data-plans');
+    };
+    const handleShareEsim = async () => {
+        await Share.share({
+            message: 'Tellgo eSIM\nCoverage: Egypt\nICCID: 7774827348434920101929\nRemaining data: 2 GB of 2 GB',
+        });
     };
     return (<AppShell contentStyle={styles.content}>
       <TellgoHeader showProfile/>
@@ -62,10 +67,10 @@ export default function EsimDetailsScreen() {
               <View style={styles.pendingDot}/>
               <Text style={styles.pendingText}>Pending</Text>
             </View>
-            <Pressable style={[styles.sideButton, styles.sideButtonSuccess]}>
+            <Pressable onPress={() => router.push({ pathname: '/esim-instructions', params: { mode: 'direct' } })} style={[styles.sideButton, styles.sideButtonSuccess]}>
               <Text style={styles.sideButtonTextLight}>Activate</Text>
             </Pressable>
-            <Pressable style={[styles.sideButton, styles.sideButtonMuted]}>
+            <Pressable onPress={handleShareEsim} style={[styles.sideButton, styles.sideButtonMuted]}>
               <Text style={styles.sideButtonTextLight}>Share eSim</Text>
             </Pressable>
           </View>

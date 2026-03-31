@@ -1,7 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { StatusBar } from 'expo-status-bar';
 import { Link } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AuthShell } from '../components/tellgo/auth-shell';
 import { TellgoButton } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
@@ -15,7 +15,7 @@ export default function VerifyEmailScreen() {
               <MaterialCommunityIcons color="#FFF" name="chevron-left" size={24}/>
             </Pressable>
           </Link>
-          <Text style={styles.title}>Registar</Text>
+          <Text style={styles.title}>Register</Text>
           <View style={styles.topActions}>
             <Pressable style={styles.helpButton}>
               <Text style={styles.helpText}>?</Text>
@@ -28,7 +28,7 @@ export default function VerifyEmailScreen() {
 
         <View style={styles.centerWrap}>
           <Text style={styles.heading}>Verify your Email</Text>
-          <Text style={styles.subheading}>We&apos;ll text you on abdullah.jamal.h9 ..</Text>
+          <Text style={styles.subheading}>We sent a code to abdullah.jamal.h96@gmail.com.</Text>
 
           <View style={styles.codeRow}>
             <Text style={styles.codeDigit}>2</Text>
@@ -37,12 +37,12 @@ export default function VerifyEmailScreen() {
             <View style={styles.codeDot}/>
           </View>
 
-          <Pressable>
+          <Pressable onPress={() => Alert.alert('Code sent', 'A new verification code was sent to your email.')}>
             <Text style={styles.resend}>Send me a new code</Text>
           </Pressable>
         </View>
 
-        <TellgoButton href="/enable-notifications" label="Register" style={styles.registerButton} variant="white"/>
+        <TellgoButton href="/enable-notifications" label="Verify Email" style={styles.registerButton} variant="white"/>
       </View>
     </AuthShell>);
 }

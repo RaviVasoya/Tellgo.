@@ -10,7 +10,7 @@ export default function GiftCardScreen() {
       <TellgoHeader backHref="/wallet" showProfile/>
 
       <Text style={styles.title}>Gift Card</Text>
-      <Text style={styles.subtitle}>Suprise someone with a gift card</Text>
+      <Text style={styles.subtitle}>Surprise someone with a gift card</Text>
 
       <View style={styles.grid}>
         {amounts.map((amount) => {

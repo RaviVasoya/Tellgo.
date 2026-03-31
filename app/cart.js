@@ -1,5 +1,8 @@
+import { useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { formatCredit, formatKwd, getCheckoutSnapshot } from '../components/tellgo/order-data';
 import { AppShell } from '../components/tellgo/app-shell';
 import { TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../constants/tellgo-theme';
@@ -11,36 +14,40 @@ const methods = [
     { label: 'Master Card', type: 'mastercard' },
 ];
 export default function CartScreen() {
+    const params = useLocalSearchParams();
+    const order = getCheckoutSnapshot(params);
+    const [selectedMethodIndex, setSelectedMethodIndex] = useState(0);
     return (<AppShell>
       <TellgoHeader backHref="/checkout" title="Cart"/>
 
       <Text style={styles.sectionTitle}>Pay with</Text>
       <View style={styles.methods}>
-        {methods.map((method, index) => (<Pressable key={`${method.label}-${index}`} style={[styles.methodButton, index === 0 && styles.methodButtonActive]}>
-            <PaymentMethodLogo active={index === 0} type={method.type}/>
-            <Text style={[styles.methodText, index === 0 && styles.methodTextActive]}>{method.label}</Text>
+        {methods.map((method, index) => (<Pressable key={`${method.label}-${index}`} onPress={() => setSelectedMethodIndex(index)} style={[styles.methodButton, index === selectedMethodIndex && styles.methodButtonActive]}>
+            <PaymentMethodLogo active={index === selectedMethodIndex} type={method.type}/>
+            <Text style={[styles.methodText, index === selectedMethodIndex && styles.methodTextActive]}>{method.label}</Text>
           </Pressable>))}
       </View>
+      <Text style={styles.selectedMethodText}>Selected payment method: {methods[selectedMethodIndex].label}</Text>
 
       <Text style={styles.summaryTitle}>Payment summary</Text>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Subtotal</Text>
-        <Text style={styles.summaryValue}>KD 123.000</Text>
+        <Text style={styles.summaryValue}>{formatKwd(order.subtotal)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Wallet</Text>
-        <Text style={styles.summaryValue}>KD -20.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(order.walletCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Points</Text>
-        <Text style={styles.summaryValue}>KD 0.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(order.pointsCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.totalLabel}>Total Amount</Text>
-        <Text style={styles.totalValue}>KD 104.000</Text>
+        <Text style={styles.totalValue}>{formatKwd(order.total)}</Text>
       </View>
 
-      <TellgoButton href="/payment-success" label="Go To Payment" style={styles.payButton}/>
+      <TellgoButton href={{ pathname: '/payment-success', params }} label="Go To Payment" style={styles.payButton}/>
     </AppShell>);
 }
 function PaymentMethodLogo({ type, active }) {
@@ -144,6 +151,12 @@ const styles = StyleSheet.create({
         fontSize: 24,
         fontWeight: '800',
         marginBottom: TellgoSpacing.md,
+        marginTop: TellgoSpacing.lg,
+    },
+    selectedMethodText: {
+        color: TellgoColors.textSoft,
+        fontSize: 12,
+        marginTop: 4,
     },
     summaryRow: {
         flexDirection: 'row',

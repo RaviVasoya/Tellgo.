@@ -49,7 +49,7 @@ export default function GoPointsScreen() {
               </View>
               <View style={styles.historyText}>
                 <Text style={styles.historyTitle}>{item.title}</Text>
-                <Text style={styles.historyDate}>3-3-2024, 24:20:29 PM</Text>
+                <Text style={styles.historyDate}>{item.date}</Text>
               </View>
               <Text style={styles.historyValue}>{item.points}</Text>
             </View>))}

@@ -1,9 +1,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Image, Pressable, StyleSheet, Text, TextInput, View, } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, } from 'react-native';
 import { router } from 'expo-router';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../../constants/tellgo-theme';
-const DUMMY_AVATAR_URI = 'https://i.pravatar.cc/150?img=12';
 export function TellgoButton({ label, onPress, href, variant = 'primary', style, }) {
     const handlePress = () => {
         onPress?.();
@@ -59,12 +58,12 @@ export function TellgoHeader({ title, backHref, showProfile = false }) {
           <View style={styles.balancePill}>
             <Text style={styles.balancePillText}>20.00KD</Text>
           </View>
-          <View style={styles.iconWrap}>
+          <Pressable onPress={() => router.push('/notification')} style={styles.iconWrap}>
             <Ionicons color={TellgoColors.purpleDeep} name="notifications-outline" size={20}/>
             <View style={styles.badge}>
               <Text style={styles.badgeText}>3</Text>
             </View>
-          </View>
+          </Pressable>
         </View>) : (<View style={styles.iconButtonPlaceholder}/>)}
     </View>);
 }
@@ -99,8 +98,8 @@ export function BottomTabIcon({ icon, label, active, }) {
       <Text style={[styles.tabIconLabel, active && styles.tabIconLabelActive]}>{label}</Text>
     </View>);
 }
-export function ProfileAvatar({ size = 42, style }) {
-    return (<Image resizeMode="cover" source={{ uri: DUMMY_AVATAR_URI }} style={[
+export function ProfileAvatar({ size = 42, style, initials = 'AH' }) {
+    return (<View style={[
             styles.avatarBase,
             {
                 width: size,
@@ -108,7 +107,17 @@ export function ProfileAvatar({ size = 42, style }) {
                 borderRadius: size / 2,
             },
             style,
-        ]}/>);
+        ]}>
+      <Text style={[styles.avatarInitials, { fontSize: Math.max(12, size * 0.32) }]}>{initials}</Text>
+      <View style={[
+            styles.avatarAccent,
+            {
+                width: Math.max(10, size * 0.28),
+                height: Math.max(10, size * 0.28),
+                borderRadius: Math.max(5, size * 0.14),
+            },
+        ]}/>
+    </View>);
 }
 const styles = StyleSheet.create({
     button: {
@@ -181,6 +190,21 @@ const styles = StyleSheet.create({
         backgroundColor: '#D8C9F0',
         borderWidth: 1,
         borderColor: 'rgba(122,79,176,0.18)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        overflow: 'hidden',
+    },
+    avatarInitials: {
+        color: TellgoColors.purpleDeep,
+        fontWeight: '800',
+        letterSpacing: 0.5,
+    },
+    avatarAccent: {
+        position: 'absolute',
+        right: 0,
+        bottom: 0,
+        backgroundColor: TellgoColors.purple,
+        opacity: 0.18,
     },
     smallText: {
         fontSize: 12,

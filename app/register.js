@@ -15,7 +15,7 @@ export default function RegisterScreen() {
               <MaterialCommunityIcons color="#FFF" name="chevron-left" size={24}/>
             </Pressable>
           </Link>
-          <Text style={styles.title}>Registar</Text>
+          <Text style={styles.title}>Register</Text>
           <View style={styles.topActions}>
             <Pressable style={styles.helpButton}>
               <Text style={styles.helpText}>?</Text>

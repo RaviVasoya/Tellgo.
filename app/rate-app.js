@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AppShell } from '../components/tellgo/app-shell';
 import { AppCard, TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
@@ -8,6 +8,12 @@ import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
 const stars = [1, 2, 3, 4, 5];
 
 export default function RateAppScreen() {
+  const [rating, setRating] = useState(4);
+
+  const handleSubmit = () => {
+    Alert.alert('Thanks for the feedback', `You rated Tellgo ${rating} out of 5 stars.`);
+  };
+
   return (
     <AppShell>
       <TellgoHeader backHref="/(tabs)/account" title="Rate App" />
@@ -20,18 +26,24 @@ export default function RateAppScreen() {
 
         <View style={styles.starsRow}>
           {stars.map((star) => (
-            <Pressable key={star} style={styles.starWrap}>
-              <Ionicons color={TellgoColors.warning} name="star" size={30} />
+            <Pressable key={star} onPress={() => setRating(star)} style={styles.starWrap}>
+              <Ionicons
+                color={TellgoColors.warning}
+                name={star <= rating ? 'star' : 'star-outline'}
+                size={30}
+              />
             </Pressable>
           ))}
         </View>
 
         <Text style={styles.note}>
-          Thanks for testing the app. This is a dummy review page for the current frontend build.
+          {rating >= 4
+            ? 'Thanks for the strong rating. We will keep refining the onboarding, payment, and installation flows.'
+            : 'Thanks for the honest score. We will focus on the weak parts of the experience next.'}
         </Text>
       </AppCard>
 
-      <TellgoButton href="/notification" label="Submit Rating" />
+      <TellgoButton label="Submit Rating" onPress={handleSubmit} />
     </AppShell>
   );
 }

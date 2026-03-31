@@ -1,7 +1,7 @@
 import Feather from '@expo/vector-icons/Feather';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { AppShell } from '../components/tellgo/app-shell';
 import { AppCard, TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../constants/tellgo-theme';
@@ -17,6 +17,14 @@ export default function EsimInstructionsScreen() {
     useEffect(() => {
         setMode(routeMode);
     }, [routeMode]);
+    const handleShareQr = async () => {
+        await Share.share({
+            message: 'Tellgo eSIM activation\nSM-DP+ Address: Consumer.e-sim.global\nActivation Code: TN202312831073140FB47C',
+        });
+    };
+    const handleInstall = (installMode) => {
+        Alert.alert('Continue on your device', `The ${installMode} installation flow is ready. Follow the on-screen steps to finish activating your eSIM.`);
+    };
     return (<AppShell contentStyle={styles.content}>
       <TellgoHeader backHref="/esim-details" title="View Instructions"/>
 
@@ -39,12 +47,12 @@ export default function EsimInstructionsScreen() {
         </Text>
       </View>
 
-      {mode === 'direct' ? <DirectMode /> : null}
-      {mode === 'qr' ? <QrMode /> : null}
-      {mode === 'manual' ? <ManualMode /> : null}
+      {mode === 'direct' ? <DirectMode onInstall={() => handleInstall('direct')} /> : null}
+      {mode === 'qr' ? <QrMode onInstall={() => handleInstall('QR code')} onShare={handleShareQr} /> : null}
+      {mode === 'manual' ? <ManualMode onInstall={() => handleInstall('manual')} /> : null}
     </AppShell>);
 }
-function DirectMode() {
+function DirectMode({ onInstall }) {
     return (<>
       <InstructionAccordion title="1 - Steps to Install eSim">
         <Text style={styles.bodyText}>
@@ -67,10 +75,10 @@ function DirectMode() {
 
       <AccessDataAccordion />
 
-      <TellgoButton label="Direct Install eSIM"/>
+      <TellgoButton label="Direct Install eSIM" onPress={onInstall}/>
     </>);
 }
-function QrMode() {
+function QrMode({ onInstall, onShare }) {
     return (<>
       <AppCard style={styles.qrCard}>
         <View style={styles.qrFrame}>
@@ -81,7 +89,7 @@ function QrMode() {
           eSIM.
         </Text>
         <View style={styles.qrButtonWrap}>
-          <TellgoButton label="Share QR Code" variant="muted"/>
+          <TellgoButton label="Share QR Code" onPress={onShare} variant="muted"/>
         </View>
       </AppCard>
 
@@ -103,10 +111,10 @@ function QrMode() {
 
       <AccessDataAccordion />
 
-      <TellgoButton label="Install eSIM"/>
+      <TellgoButton label="Install eSIM" onPress={onInstall}/>
     </>);
 }
-function ManualMode() {
+function ManualMode({ onInstall }) {
     return (<>
       <AppCard style={styles.manualCard}>
         <FieldBlock label="SM-DP+ Address" value="Consumer.e-sim.global"/>
@@ -135,7 +143,7 @@ function ManualMode() {
 
       <AccessDataAccordion />
 
-      <TellgoButton label="Install eSIM"/>
+      <TellgoButton label="Install eSIM" onPress={onInstall}/>
     </>);
 }
 function FieldBlock({ label, value, withTopBorder = false, }) {

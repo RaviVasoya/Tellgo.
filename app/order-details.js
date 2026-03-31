@@ -1,47 +1,48 @@
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { formatCredit, formatKwd, getOrderTotal, primaryOrder } from '../components/tellgo/order-data';
 import { AppShell } from '../components/tellgo/app-shell';
 import { TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
 export default function OrderDetailsScreen() {
     return (<AppShell>
-      <TellgoHeader backHref="/orders" title="Order ID: 2048348343944"/>
+      <TellgoHeader backHref="/orders" title={`Order ID: ${primaryOrder.id}`}/>
 
       <View style={styles.productRow}>
         <View style={styles.thumbnail}/>
         <View style={styles.productInfo}>
-          <Text style={styles.productTitle}>South Africa eSIM</Text>
-          <Text style={styles.productSubtitle}>with high level of long battry and mat color</Text>
+          <Text style={styles.productTitle}>{primaryOrder.title}</Text>
+          <Text style={styles.productSubtitle}>{primaryOrder.subtitle}</Text>
         </View>
-        <Text style={styles.productPrice}>KWD 12.000</Text>
+        <Text style={styles.productPrice}>{formatKwd(primaryOrder.subtotal)}</Text>
       </View>
 
-      <Text style={styles.statusText}>CompleteMar 01 - 11:40pm</Text>
-      <Text style={styles.orderId}>Order ID: 2048348343944</Text>
+      <Text style={styles.statusText}>{primaryOrder.deliveredAt}</Text>
+      <Text style={styles.orderId}>Order ID: {primaryOrder.id}</Text>
 
       <Text style={styles.sectionTitle}>Order Summary</Text>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Watch ultra black</Text>
-        <Text style={styles.summaryValue}>KD 123.000</Text>
+        <Text style={styles.summaryLabel}>Plan subtotal</Text>
+        <Text style={styles.summaryValue}>{formatKwd(primaryOrder.subtotal)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Wallet</Text>
-        <Text style={styles.summaryValue}>KD -20.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(primaryOrder.walletCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Points</Text>
-        <Text style={styles.summaryValue}>KD 0.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(primaryOrder.pointsCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryTotal}>Total Amount</Text>
-        <Text style={styles.summaryTotal}>KD 104.000</Text>
+        <Text style={styles.summaryTotal}>{formatKwd(getOrderTotal(primaryOrder))}</Text>
       </View>
 
-      <TellgoButton label="View Receipt" style={styles.spacedButton}/>
-      <TellgoButton href="/esim-details" label="View eSim Details" style={styles.spacedButton}/>
-      <TellgoButton href="/esims" label="View my eSims All"/>
+      <TellgoButton href="/receipt" label="View Receipt" style={styles.spacedButton}/>
+      <TellgoButton href="/esim-details" label="View eSIM Details" style={styles.spacedButton}/>
+      <TellgoButton href="/esims" label="View My eSIMs"/>
 
-      <Link href="/orders" asChild>
+      <Link href="/contact-us" asChild>
         <Pressable style={styles.helpRow}>
           <Text style={styles.helpText}>Get Help</Text>
         </Pressable>

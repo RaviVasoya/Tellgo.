@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { CountryFlag } from '../components/tellgo/country-flag';
 import { esimPlanRows } from '../components/tellgo/mock-data';
 import { AppCard, DetailRow, SegmentedTabs, TellgoButton } from '../components/tellgo/ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../constants/tellgo-theme';
@@ -134,8 +135,11 @@ export default function PlanMarketScreen() {
           <AppCard style={styles.sectionCard}>
             <Text style={styles.sectionTitle}>Countries & Operators</Text>
             <View style={styles.countryRow}>
-              <Text style={styles.countryText}>{country}</Text>
-              <Text style={styles.countryText}>{operator}</Text>
+              <View style={styles.countryInfo}>
+                <CountryFlag country={country} size={24} style={styles.countryFlag}/>
+                <Text style={styles.countryText}>{country}</Text>
+              </View>
+              <Text style={styles.operatorText}>{operator}</Text>
             </View>
             <Pressable onPress={() => setShowCountries(true)} style={styles.allCountries}>
               <Text style={styles.allCountriesText}>All Countries</Text>
@@ -179,7 +183,10 @@ export default function PlanMarketScreen() {
               </View>
 
               {Object.entries(operatorMap).map(([name, carrier]) => (<View key={name} style={styles.overlayCountryRow}>
-                  <Text style={styles.overlayCountryName}>{name}</Text>
+                  <View style={styles.overlayCountryMain}>
+                    <CountryFlag country={name} size={20} style={styles.overlayFlag}/>
+                    <Text style={styles.overlayCountryName}>{name}</Text>
+                  </View>
                   <Text style={styles.overlayOperator}>{carrier}</Text>
                 </View>))}
             </View>
@@ -424,14 +431,33 @@ const styles = StyleSheet.create({
     },
     countryRow: {
         flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'space-between',
         marginBottom: TellgoSpacing.sm,
         gap: TellgoSpacing.md,
     },
+    countryInfo: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        flex: 1,
+    },
+    countryFlag: {
+        shadowOpacity: 0,
+        elevation: 0,
+    },
     countryText: {
+        color: TellgoColors.text,
+        fontSize: 12,
+        fontWeight: '700',
+        flexShrink: 1,
+    },
+    operatorText: {
         color: TellgoColors.textMuted,
         fontSize: 12,
         fontWeight: '600',
+        textAlign: 'right',
+        flex: 1,
     },
     allCountries: {
         alignSelf: 'center',
@@ -495,14 +521,24 @@ const styles = StyleSheet.create({
         borderTopWidth: 1,
         borderTopColor: TellgoColors.border,
         flexDirection: 'row',
+        alignItems: 'center',
         justifyContent: 'space-between',
         gap: TellgoSpacing.sm,
+    },
+    overlayCountryMain: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 10,
+        flex: 1,
+    },
+    overlayFlag: {
+        shadowOpacity: 0,
+        elevation: 0,
     },
     overlayCountryName: {
         color: TellgoColors.text,
         fontSize: 13,
         fontWeight: '600',
-        flex: 1,
     },
     overlayOperator: {
         color: TellgoColors.textMuted,

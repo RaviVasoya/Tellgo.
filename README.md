@@ -49,3 +49,12 @@ Join our community of developers creating universal apps.
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 "# Tellgo." 
+
+<!-- 
+to build apk
+cd C:\xampp2\htdocs\Development\tellgo\android
+$env:JAVA_HOME='C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME='C:\Users\solan\AppData\Local\Android\Sdk'
+$env:ANDROID_SDK_ROOT='C:\Users\solan\AppData\Local\Android\Sdk'
+$env:PATH="$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:ANDROID_HOME\emulator;$env:PATH"
+.\gradlew.bat app:assembleRelease -->

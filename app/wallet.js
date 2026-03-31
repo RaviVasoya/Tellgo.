@@ -52,7 +52,7 @@ export default function WalletScreen() {
               </View>
               <View style={styles.historyTextWrap}>
                 <Text style={styles.historyTitle}>{item.title}</Text>
-                <Text style={styles.historySubtext}>3-3-2024, 24:20:29 PM</Text>
+                <Text style={styles.historySubtext}>{item.date}</Text>
               </View>
               <Text style={styles.historyPoints}>{item.points}</Text>
             </View>))}

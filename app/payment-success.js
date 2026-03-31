@@ -1,51 +1,54 @@
-import { Link } from 'expo-router';
+import { Link, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { formatCredit, formatKwd, getCheckoutSnapshot, primaryOrder } from '../components/tellgo/order-data';
 import { AppShell } from '../components/tellgo/app-shell';
 import { TellgoButton, TellgoHeader } from '../components/tellgo/ui';
 import { TellgoColors, TellgoSpacing } from '../constants/tellgo-theme';
-function SummaryRows() {
+function SummaryRows({ order }) {
     return (<View style={styles.summary}>
       <View style={styles.summaryRow}>
-        <Text style={styles.summaryLabel}>Watch ultra black</Text>
-        <Text style={styles.summaryValue}>KD 123.000</Text>
+        <Text style={styles.summaryLabel}>Plan subtotal</Text>
+        <Text style={styles.summaryValue}>{formatKwd(order.subtotal)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Wallet</Text>
-        <Text style={styles.summaryValue}>KD -20.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(order.walletCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryLabel}>Points</Text>
-        <Text style={styles.summaryValue}>KD 0.000</Text>
+        <Text style={styles.summaryValue}>{formatCredit(order.pointsCredit)}</Text>
       </View>
       <View style={styles.summaryRow}>
         <Text style={styles.summaryTotal}>Total Amount</Text>
-        <Text style={styles.summaryTotal}>KD 104.000</Text>
+        <Text style={styles.summaryTotal}>{formatKwd(order.total)}</Text>
       </View>
     </View>);
 }
 export default function PaymentSuccessfulScreen() {
+    const params = useLocalSearchParams();
+    const order = getCheckoutSnapshot(params);
     return (<AppShell>
       <TellgoHeader backHref="/cart" title="Payment Successful"/>
 
       <View style={styles.productRow}>
         <View style={styles.thumbnail}/>
         <View style={styles.productInfo}>
-          <Text style={styles.productTitle}>South Africa eSIM</Text>
-          <Text style={styles.productSubtitle}>with high level of long battry and mat color</Text>
+          <Text style={styles.productTitle}>{order.product}</Text>
+          <Text style={styles.productSubtitle}>{primaryOrder.subtitle}</Text>
         </View>
-        <Text style={styles.productPrice}>KWD 12.000</Text>
+        <Text style={styles.productPrice}>{formatKwd(order.subtotal)}</Text>
       </View>
 
-      <Text style={styles.statusText}>CompleteMar 01 - 11:40pm</Text>
-      <Text style={styles.orderId}>Order ID: 2048348343944</Text>
+      <Text style={styles.statusText}>{primaryOrder.deliveredAt}</Text>
+      <Text style={styles.orderId}>Order ID: {order.orderId}</Text>
 
       <Text style={styles.sectionTitle}>Order Summary</Text>
-      <SummaryRows />
+      <SummaryRows order={order}/>
 
-      <TellgoButton label="View Receipt" variant="muted" style={styles.receiptButton}/>
-      <TellgoButton href="/esim-details" label="Install your eSim now!"/>
+      <TellgoButton href={{ pathname: '/receipt', params }} label="View Receipt" style={styles.receiptButton}/>
+      <TellgoButton href="/esim-details" label="Install your eSIM now!"/>
 
-      <Link href="/orders" asChild>
+      <Link href="/contact-us" asChild>
         <Pressable style={styles.helpRow}>
           <Text style={styles.helpText}>Get Help</Text>
         </Pressable>

@@ -18,6 +18,8 @@ export default function RootLayout() {
         <Stack.Screen name="gift-card"/>
         <Stack.Screen name="go-points"/>
         <Stack.Screen name="account-information"/>
+        <Stack.Screen name="language"/>
+        <Stack.Screen name="currency"/>
         <Stack.Screen name="contact-us"/>
         <Stack.Screen name="return-policy"/>
         <Stack.Screen name="rate-app"/>
@@ -27,6 +29,7 @@ export default function RootLayout() {
         <Stack.Screen name="payment-success"/>
         <Stack.Screen name="orders"/>
         <Stack.Screen name="order-details"/>
+        <Stack.Screen name="receipt"/>
         <Stack.Screen name="esims"/>
         <Stack.Screen name="esim-details"/>
         <Stack.Screen name="esim-additional"/>

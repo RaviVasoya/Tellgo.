@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { Link, router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
 import { AppShell } from './app-shell';
 import { TellgoHeader } from './ui';
 import { TellgoColors, TellgoRadius, TellgoSpacing } from '../../constants/tellgo-theme';
@@ -15,6 +15,7 @@ const esimCards = [
         primaryHref: '/esim-details',
         primaryVariant: 'success',
         secondaryLabel: 'Share eSim',
+        secondaryAction: 'share',
         secondaryVariant: 'neutral',
     },
     {
@@ -45,6 +46,11 @@ const esimCards = [
     },
 ];
 export function TellgoEsimsScreen({ backHref }) {
+    const handleShareEsim = async () => {
+        await Share.share({
+            message: 'Tellgo eSIM\nCoverage: Egypt\nICCID: 7774827348434920101929\nRemaining data: 2 GB of 2 GB',
+        });
+    };
     const handleBack = () => {
         if (router.canGoBack()) {
             router.back();
@@ -91,7 +97,7 @@ export function TellgoEsimsScreen({ backHref }) {
                 </View>
 
                 <SmallActionButton href={card.primaryHref} label={card.primaryLabel} variant={card.primaryVariant}/>
-                <SmallActionButton href={card.secondaryHref} label={card.secondaryLabel} variant={card.secondaryVariant}/>
+                <SmallActionButton href={card.secondaryHref} label={card.secondaryLabel} onPress={card.secondaryAction === 'share' ? handleShareEsim : undefined} variant={card.secondaryVariant}/>
               </View>
             </View>
 
@@ -124,8 +130,14 @@ function MetricCard({ label, value }) {
       <Text style={styles.metricValue}>{value}</Text>
     </View>);
 }
-function SmallActionButton({ label, href, variant, }) {
-    const content = (<Pressable style={[
+function SmallActionButton({ label, href, onPress, variant, }) {
+    const handlePress = () => {
+        onPress?.();
+        if (href) {
+            router.push(href);
+        }
+    };
+    return (<Pressable onPress={href || onPress ? handlePress : undefined} style={[
             styles.actionPill,
             variant === 'success' && styles.actionPillSuccess,
             variant === 'neutral' && styles.actionPillNeutral,
@@ -139,12 +151,6 @@ function SmallActionButton({ label, href, variant, }) {
         {label}
       </Text>
     </Pressable>);
-    if (!href) {
-        return content;
-    }
-    return (<Link href={href} asChild>
-      {content}
-    </Link>);
 }
 const styles = StyleSheet.create({
     content: {
